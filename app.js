@@ -1,53 +1,113 @@
 (function () {
-  const STORAGE_KEY = "kaplya-chem-grade2-v1";
-  const DURATION_MS = 2 * 60 * 1000;
+  const STORE_KEY = "kaplya-tests-v2";
+  const LEGACY_KEY = "kaplya-chem-grade2-v1";
   const FEEDBACK_MS = 1100;
 
-  const BANK = [
-    {
-      text: "Лёд — это…",
-      answers: ["замороженная вода", "белый песок", "кусочек стекла", "твёрдый сахар"],
-      correct: 0,
-      why: "Лёд — это вода, которая замёрзла.",
+  const TESTS = {
+    water: {
+      id: "water",
+      title: "Вода и её превращения",
+      kicker: "Химия · 2 класс",
+      text: "Простой тест про лёд, пар, сахар и соль.",
+      durationMs: 2 * 60 * 1000,
+      lesson: false,
+      bank: [
+        {
+          text: "Лёд — это…",
+          answers: ["замороженная вода", "белый песок", "кусочек стекла", "твёрдый сахар"],
+          correct: 0,
+          why: "Лёд — это вода, которая замёрзла.",
+        },
+        {
+          text: "Если воду сильно нагреть, она станет…",
+          answers: ["паром", "льдом", "солью", "камнем"],
+          correct: 0,
+          why: "При сильном нагреве вода испаряется и превращается в пар.",
+        },
+        {
+          text: "Что растворяется в горячем чае?",
+          answers: ["сахар", "ложка", "камень", "пуговица"],
+          correct: 0,
+          why: "Сахар растворяется: его не видно, но чай становится сладким.",
+        },
+        {
+          text: "Что происходит с солью в воде?",
+          answers: ["она растворяется", "она становится деревом", "она всегда превращается в лёд", "она превращается в песок"],
+          correct: 0,
+          why: "Соль растворяется в воде, и вода становится солёной.",
+        },
+        {
+          text: "Капля воды на солнце медленно…",
+          answers: ["высыхает", "становится сахаром", "превращается в камень", "превращается в соль"],
+          correct: 0,
+          why: "На солнце вода высыхает: она превращается в невидимый пар.",
+        },
+      ],
     },
-    {
-      text: "Если воду сильно нагреть, она станет…",
-      answers: ["паром", "льдом", "солью", "камнем"],
-      correct: 0,
-      why: "При сильном нагреве вода испаряется и превращается в пар.",
+    aluminum: {
+      id: "aluminum",
+      title: "Алюминий",
+      kicker: "Химия · 2 класс",
+      text: "Сначала короткий урок, потом тест про знак, свойства и фольгу.",
+      durationMs: 4 * 60 * 1000,
+      lesson: true,
+      bank: [
+        {
+          text: "Какой знак у алюминия?",
+          answers: ["Al", "Au", "Fe", "Ag"],
+          correct: 0,
+          why: "Знак алюминия — Al. Au — это знак золота.",
+        },
+        {
+          text: "Какой номер у алюминия?",
+          answers: ["13", "1", "8", "26"],
+          correct: 0,
+          why: "Номер алюминия — 13.",
+        },
+        {
+          text: "Алюминий — это…",
+          answers: ["металл", "неметалл", "вода", "бумага"],
+          correct: 0,
+          why: "Алюминий — металл.",
+        },
+        {
+          text: "Какого цвета алюминий?",
+          answers: ["серебристый", "красный", "зелёный", "чёрный"],
+          correct: 0,
+          why: "Алюминий серебристый и блестит.",
+        },
+        {
+          text: "Алюминий…",
+          answers: ["лёгкий", "очень тяжёлый", "рассыпается", "всегда жидкий"],
+          correct: 0,
+          why: "Алюминий лёгкий. Кусок такого же размера весит меньше железа.",
+        },
+        {
+          text: "Притягивает ли магнит алюминиевую фольгу?",
+          answers: ["нет", "да", "только мокрую", "только горячую"],
+          correct: 0,
+          why: "Магнит не притягивает алюминиевую фольгу.",
+        },
+        {
+          text: "Какая форма из фольги лучше удержит груз?",
+          answers: ["лодочка", "комочек", "лист бумаги", "кусок сахара"],
+          correct: 0,
+          why: "Лодочка из фольги лучше держит груз, чем комочек.",
+        },
+        {
+          text: "Что верно про алюминий?",
+          answers: ["его можно переработать", "фольга — это бумага", "знак алюминия — Au", "алюминий красный"],
+          correct: 0,
+          why: "Алюминий можно переработать: из старых банок делают новые вещи.",
+        },
+      ],
     },
-    {
-      text: "Что растворяется в горячем чае?",
-      answers: ["сахар", "ложка", "камень", "пуговица"],
-      correct: 0,
-      why: "Сахар растворяется: его не видно, но чай становится сладким.",
-    },
-    {
-      text: "Что происходит с солью в воде?",
-      answers: ["она растворяется", "она становится деревом", "она всегда превращается в лёд", "она превращается в песок"],
-      correct: 0,
-      why: "Соль растворяется в воде, и вода становится солёной.",
-    },
-    {
-      text: "Капля воды на солнце медленно…",
-      answers: ["высыхает", "становится сахаром", "превращается в камень", "превращается в соль"],
-      correct: 0,
-      why: "На солнце вода высыхает: она превращается в невидимый пар.",
-    },
-  ];
-
-  const PRAISE = [
-    "Пока сложно",
-    "Ты начал разбираться",
-    "Уже кое-что получается",
-    "Хороший результат",
-    "Почти всё верно",
-    "Отлично!",
-  ];
+  };
 
   const app = document.getElementById("app");
-  let state = load();
+  let store = load();
   let view = "home";
+  let activeId = null;
   let feedbackTimer = 0;
   let tickTimer = 0;
   let audioCtx = null;
@@ -55,72 +115,131 @@
   app.addEventListener("click", (event) => {
     const button = event.target.closest("[data-action]");
     if (!button) return;
-    if (button.dataset.action === "open-test") openTest();
-    if (button.dataset.action === "results") showResults();
+    const id = button.dataset.test;
+    if (button.dataset.action === "open-test") openTest(id);
+    if (button.dataset.action === "results") showResults(id);
     if (button.dataset.action === "home") goHome();
     if (button.dataset.action === "pick") choose(Number(button.dataset.index));
+    if (button.dataset.action === "start-lesson-test") startLessonTest();
+    if (button.dataset.action === "replay-lesson") openLesson();
   });
 
   document.addEventListener("keydown", (event) => {
-    if (view !== "quiz" || !state || state.status !== "playing") return;
-    if (state.picks[state.current] != null) return;
+    if (view !== "quiz") return;
+    const attempt = currentAttempt();
+    if (!attempt || attempt.status !== "playing") return;
+    if (attempt.picks[attempt.current] != null) return;
     const map = { Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3, Numpad1: 0, Numpad2: 1, Numpad3: 2, Numpad4: 3 };
     if (map[event.code] == null) return;
     event.preventDefault();
     choose(map[event.code]);
   });
 
-  resume();
+  resumeAll();
   render();
 
-  function resume() {
-    if (!state || state.status !== "playing") return;
-    if (Date.now() - state.startedAt >= DURATION_MS) return;
-    const next = state.picks.findIndex((pick) => pick == null);
+  function currentAttempt() {
+    return activeId ? store.attempts[activeId] : null;
+  }
+
+  function currentTest() {
+    return activeId ? TESTS[activeId] : null;
+  }
+
+  function resumeAll() {
+    Object.keys(TESTS).forEach((id) => resumeAttempt(id));
+  }
+
+  function resumeAttempt(id) {
+    const attempt = store.attempts[id];
+    if (!attempt || attempt.status !== "playing") return;
+    if (Date.now() - attempt.startedAt >= TESTS[id].durationMs) return;
+    const next = attempt.picks.findIndex((pick) => pick == null);
     if (next === -1) {
-      state.status = "done";
-      state.finishedReason = "complete";
+      attempt.status = "done";
+      attempt.finishedReason = "complete";
       save();
       return;
     }
-    if (state.current !== next) {
-      state.current = next;
+    if (attempt.current !== next) {
+      attempt.current = next;
       save();
     }
   }
 
   function load() {
+    const empty = { attempts: { water: null, aluminum: null }, aluminumWatched: false };
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return null;
-      const data = JSON.parse(raw);
-      if (!data || !Array.isArray(data.questions) || data.questions.length !== 5) return null;
-      return data;
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const data = JSON.parse(raw);
+        if (data && data.attempts) {
+          return {
+            attempts: {
+              water: validAttempt(data.attempts.water, "water"),
+              aluminum: validAttempt(data.attempts.aluminum, "aluminum"),
+            },
+            aluminumWatched: Boolean(data.aluminumWatched),
+          };
+        }
+      }
+      const legacy = localStorage.getItem(LEGACY_KEY);
+      if (legacy) {
+        const old = JSON.parse(legacy);
+        empty.attempts.water = validAttempt(old, "water");
+      }
+      return empty;
     } catch (error) {
-      return null;
+      return empty;
     }
   }
 
-  function save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  function validAttempt(data, id) {
+    if (!data || !Array.isArray(data.questions) || data.questions.length !== TESTS[id].bank.length) return null;
+    if (!Array.isArray(data.picks) || data.picks.length !== data.questions.length) return null;
+    return data;
   }
 
-  function openTest() {
-    if (state && state.status === "playing") {
+  function save() {
+    localStorage.setItem(STORE_KEY, JSON.stringify(store));
+  }
+
+  function openTest(id) {
+    if (!TESTS[id]) return;
+    activeId = id;
+    const attempt = store.attempts[id];
+    if (attempt && attempt.status === "playing") {
       view = "quiz";
       render();
       return;
     }
-    startAttempt();
+    if (TESTS[id].lesson && !store.aluminumWatched) {
+      openLesson();
+      return;
+    }
+    startAttempt(id);
   }
 
-  function startAttempt() {
-    state = {
+  function openLesson() {
+    activeId = "aluminum";
+    view = "lesson";
+    render();
+  }
+
+  function startLessonTest() {
+    if (!store.aluminumWatched) return;
+    startAttempt("aluminum");
+  }
+
+  function startAttempt(id) {
+    const test = TESTS[id];
+    activeId = id;
+    store.attempts[id] = {
       status: "playing",
       startedAt: Date.now(),
       current: 0,
-      picks: [null, null, null, null, null],
-      questions: BANK.map(shuffleQuestion),
+      picks: test.bank.map(() => null),
+      questions: test.bank.map(shuffleQuestion),
       finishedReason: null,
     };
     save();
@@ -128,29 +247,34 @@
     render();
   }
 
-  function showResults() {
-    if (!state || state.status !== "done") return;
+  function showResults(id) {
+    const attempt = store.attempts[id];
+    if (!attempt || attempt.status !== "done") return;
+    activeId = id;
     view = "results";
     render();
   }
 
   function goHome() {
+    const attempt = currentAttempt();
+    const test = currentTest();
     view = "home";
     window.clearTimeout(feedbackTimer);
-    if (state && state.status === "playing") {
-      if (remaining() <= 0) {
-        finish("timeout");
+    if (attempt && test && attempt.status === "playing") {
+      if (remaining(attempt, test) <= 0) {
+        finish(activeId, "timeout");
         return;
       }
-      if (state.picks[state.current] != null) {
-        if (state.current >= state.questions.length - 1) {
-          finish("complete");
+      if (attempt.picks[attempt.current] != null) {
+        if (attempt.current >= attempt.questions.length - 1) {
+          finish(activeId, "complete");
           return;
         }
-        state.current += 1;
+        attempt.current += 1;
         save();
       }
     }
+    activeId = null;
     render();
   }
 
@@ -173,9 +297,9 @@
     };
   }
 
-  function remaining() {
-    if (!state) return DURATION_MS;
-    return Math.max(0, DURATION_MS - (Date.now() - state.startedAt));
+  function remaining(attempt, test) {
+    if (!attempt || !test) return 0;
+    return Math.max(0, test.durationMs - (Date.now() - attempt.startedAt));
   }
 
   function format(ms) {
@@ -186,80 +310,113 @@
   }
 
   function choose(index) {
-    if (!state || state.status !== "playing") return;
-    if (state.picks[state.current] != null) return;
+    const attempt = currentAttempt();
+    const test = currentTest();
+    if (!attempt || !test || attempt.status !== "playing") return;
+    if (attempt.picks[attempt.current] != null) return;
     if (index < 0 || index > 3) return;
-    if (remaining() <= 0) {
-      finish("timeout");
+    if (remaining(attempt, test) <= 0) {
+      finish(activeId, "timeout");
       return;
     }
 
-    state.picks[state.current] = index;
+    attempt.picks[attempt.current] = index;
     save();
-    const correct = index === state.questions[state.current].correct;
+    const correct = index === attempt.questions[attempt.current].correct;
     tone(correct ? 660 : 196, correct ? 0.16 : 0.22);
     render();
 
-    const at = state.current;
+    const at = attempt.current;
+    const id = activeId;
     window.clearTimeout(feedbackTimer);
     feedbackTimer = window.setTimeout(() => {
-      if (!state || state.status !== "playing") return;
-      if (remaining() <= 0) {
-        finish("timeout");
+      const live = store.attempts[id];
+      if (!live || live.status !== "playing") return;
+      if (remaining(live, TESTS[id]) <= 0) {
+        finish(id, "timeout");
         return;
       }
-      if (at >= state.questions.length - 1) {
-        finish("complete");
+      if (at >= live.questions.length - 1) {
+        finish(id, "complete");
         return;
       }
-      state.current = at + 1;
+      live.current = at + 1;
       save();
-      render();
+      if (activeId === id && view === "quiz") render();
     }, FEEDBACK_MS);
   }
 
-  function finish(reason) {
-    if (!state || state.status !== "playing") return;
-    state.status = "done";
-    state.finishedReason = reason;
+  function finish(id, reason) {
+    const attempt = store.attempts[id];
+    if (!attempt || attempt.status !== "playing") return;
+    attempt.status = "done";
+    attempt.finishedReason = reason;
     save();
     window.clearTimeout(feedbackTimer);
-    if (view !== "home") view = "results";
+    if (activeId === id && view !== "home") view = "results";
     render();
+  }
+
+  function playingIds() {
+    return Object.keys(TESTS).filter((id) => store.attempts[id] && store.attempts[id].status === "playing");
   }
 
   function ensureTick() {
     if (tickTimer) return;
     tickTimer = window.setInterval(() => {
-      if (!state || state.status !== "playing") return;
-      const left = remaining();
-      const node = document.getElementById("timer");
-      if (node) {
-        node.textContent = format(left);
-        node.classList.toggle("danger", left <= 20000 && left > 0);
-      }
-      if (left <= 0) finish("timeout");
+      playingIds().forEach((id) => {
+        const attempt = store.attempts[id];
+        const left = remaining(attempt, TESTS[id]);
+        const node = document.getElementById("timer-" + id);
+        if (node) {
+          node.textContent = format(left);
+          node.classList.toggle("danger", left <= 20000 && left > 0);
+        }
+        if (left <= 0) finish(id, "timeout");
+      });
     }, 200);
   }
 
-  function scoreOf(data) {
-    return data.questions.reduce((sum, question, index) => {
-      return sum + (data.picks[index] === question.correct ? 1 : 0);
+  function scoreOf(attempt) {
+    return attempt.questions.reduce((sum, question, index) => {
+      return sum + (attempt.picks[index] === question.correct ? 1 : 0);
     }, 0);
   }
 
+  function praise(score, total) {
+    if (score === total) return "Отлично!";
+    if (score === 0) return "Пока сложно";
+    const part = score / total;
+    if (part < 0.4) return "Ты начал разбираться";
+    if (part < 0.6) return "Уже кое-что получается";
+    if (part < 0.85) return "Хороший результат";
+    return "Почти всё верно";
+  }
+
   function render() {
-    if (state && state.status === "playing" && remaining() <= 0) {
-      finish("timeout");
+    const expired = playingIds().find((id) => remaining(store.attempts[id], TESTS[id]) <= 0);
+    if (expired) {
+      finish(expired, "timeout");
       return;
     }
-    if (view === "home" || !state) {
+    if (view === "lesson") {
+      app.innerHTML = renderLesson();
+      bindLesson();
+      if (playingIds().length) ensureTick();
+      return;
+    }
+    if (view === "home") {
+      app.innerHTML = renderHome();
+      if (playingIds().length) ensureTick();
+      return;
+    }
+    const attempt = currentAttempt();
+    if (!attempt) {
       view = "home";
       app.innerHTML = renderHome();
-      if (state && state.status === "playing") ensureTick();
       return;
     }
-    if (state.status === "done" || view === "results") {
+    if (attempt.status === "done" || view === "results") {
       view = "results";
       app.innerHTML = renderResults();
       return;
@@ -269,20 +426,7 @@
   }
 
   function renderHome() {
-    let status = "Ещё не начат";
-    let action = "Начать";
-    let timer = "";
-    let extra = "";
-    if (state && state.status === "playing") {
-      status = "Попытка идёт. Таймер не останавливается.";
-      action = "Продолжить";
-      timer = '<div id="timer" class="timer' + (remaining() <= 20000 ? " danger" : "") + '">' + format(remaining()) + "</div>";
-    } else if (state && state.status === "done") {
-      status = "Последний результат: " + scoreOf(state) + " из 5. Тест можно пройти снова.";
-      action = "Пройти ещё раз";
-      extra = '<button class="ghost" type="button" data-action="results">Смотреть результат</button>';
-    }
-
+    const cards = Object.keys(TESTS).map((id) => renderCard(TESTS[id])).join("");
     return (
       '<section class="screen home">' +
       '<header class="home-head">' +
@@ -290,27 +434,104 @@
       "<h1>Капля</h1>" +
       '<p class="lede">Выбери тест</p>' +
       "</header>" +
-      '<div class="test-grid">' +
-      '<article class="test-card">' +
-      '<p class="test-kicker">Химия · 2 класс</p>' +
-      "<h2>Вода и её превращения</h2>" +
-      '<p class="test-text">Простой тест про лёд, пар, сахар и соль.</p>' +
-      '<ul class="rules"><li>5 вопросов</li><li>2 минуты</li><li>можно пройти снова</li></ul>' +
-      '<p class="test-status">' + status + "</p>" +
-      timer +
-      '<div class="test-actions">' +
-      '<button class="primary" type="button" data-action="open-test">' + action + "</button>" +
-      extra +
-      "</div>" +
-      "</article></div></section>"
+      '<div class="test-grid">' + cards + "</div></section>"
     );
   }
 
+  function renderCard(test) {
+    const attempt = store.attempts[test.id];
+    const total = test.bank.length;
+    const minutes = Math.round(test.durationMs / 60000);
+    let status = "Ещё не начат";
+    let action = test.lesson && !store.aluminumWatched ? "Смотреть урок" : "Начать";
+    let timer = "";
+    let extra = "";
+    if (attempt && attempt.status === "playing") {
+      status = "Попытка идёт. Таймер не останавливается.";
+      action = "Продолжить";
+      const left = remaining(attempt, test);
+      timer = '<div id="timer-' + test.id + '" class="timer' + (left <= 20000 ? " danger" : "") + '">' + format(left) + "</div>";
+    } else if (attempt && attempt.status === "done") {
+      status = "Последний результат: " + scoreOf(attempt) + " из " + total + ". Тест можно пройти снова.";
+      action = "Пройти ещё раз";
+      extra = '<button class="ghost" type="button" data-action="results" data-test="' + test.id + '">Смотреть результат</button>';
+    }
+    if (test.lesson && store.aluminumWatched && !(attempt && attempt.status === "playing")) {
+      extra += '<button class="ghost" type="button" data-action="replay-lesson">Смотреть урок ещё раз</button>';
+    }
+
+    return (
+      '<article class="test-card">' +
+      '<p class="test-kicker">' + esc(test.kicker) + "</p>" +
+      "<h2>" + esc(test.title) + "</h2>" +
+      '<p class="test-text">' + esc(test.text) + "</p>" +
+      '<ul class="rules"><li>' + total + " вопросов</li><li>" + minutes + " минуты</li><li>можно пройти снова</li></ul>" +
+      '<p class="test-status">' + status + "</p>" +
+      timer +
+      '<div class="test-actions">' +
+      '<button class="primary" type="button" data-action="open-test" data-test="' + test.id + '">' + action + "</button>" +
+      extra +
+      "</div>" +
+      "</article>"
+    );
+  }
+
+  function renderLesson() {
+    const ready = store.aluminumWatched;
+    return (
+      '<section class="screen lesson">' +
+      '<header class="top">' +
+      '<button class="ghost" type="button" data-action="home">На главную</button>' +
+      '<div class="progress">Урок · Алюминий</div>' +
+      "<span></span>" +
+      "</header>" +
+      '<article class="lesson-card">' +
+      "<h2>Сначала посмотри урок</h2>" +
+      '<p class="lesson-text">Досмотри видео до конца. После этого появится кнопка «Приступить к тесту».</p>' +
+      '<video id="lesson-video" class="lesson-video" controls playsinline preload="metadata" src="media/alyuminiy.mp4"></video>' +
+      '<p id="lesson-hint" class="lesson-hint">' +
+      (ready ? "Видео уже просмотрено. Можно начинать тест." : "Кнопка появится, когда видео закончится.") +
+      "</p>" +
+      '<p id="lesson-error" class="lesson-error" hidden>Видео не загрузилось. Обнови страницу и попробуй ещё раз.</p>' +
+      '<button id="start-after-lesson" class="primary" type="button" data-action="start-lesson-test"' +
+      (ready ? "" : " hidden") + ">Приступить к тесту</button>" +
+      "</article></section>"
+    );
+  }
+
+  function bindLesson() {
+    const video = document.getElementById("lesson-video");
+    const start = document.getElementById("start-after-lesson");
+    const hint = document.getElementById("lesson-hint");
+    const error = document.getElementById("lesson-error");
+    if (!video) return;
+
+    const unlock = () => {
+      if (!store.aluminumWatched) {
+        store.aluminumWatched = true;
+        save();
+      }
+      if (start) start.hidden = false;
+      if (hint) hint.textContent = "Видео просмотрено. Можно начинать тест.";
+    };
+
+    video.addEventListener("ended", unlock);
+    video.addEventListener("timeupdate", () => {
+      if (video.duration && video.currentTime >= video.duration - 0.4) unlock();
+    });
+    video.addEventListener("error", () => {
+      if (error) error.hidden = false;
+    });
+  }
+
   function renderQuiz() {
-    const question = state.questions[state.current];
-    const pick = state.picks[state.current];
+    const attempt = currentAttempt();
+    const test = currentTest();
+    const question = attempt.questions[attempt.current];
+    const pick = attempt.picks[attempt.current];
     const locked = pick != null;
-    const left = remaining();
+    const left = remaining(attempt, test);
+    const total = attempt.questions.length;
     const feedback = locked
       ? '<p class="feedback ' + (pick === question.correct ? "good" : "bad") + '">' +
         (pick === question.correct ? "Верно!" : "Неверно. Правильный ответ подсвечен.") +
@@ -332,8 +553,8 @@
       );
     }).join("");
 
-    const dots = state.picks.map((pick, index) => {
-      const cls = "dot" + (index === state.current ? " now" : "") + (pick != null ? " filled" : "");
+    const dots = attempt.picks.map((item, index) => {
+      const cls = "dot" + (index === attempt.current ? " now" : "") + (item != null ? " filled" : "");
       return '<span class="' + cls + '"></span>';
     }).join("");
 
@@ -341,8 +562,8 @@
       '<section class="screen quiz">' +
       '<header class="top">' +
       '<button class="ghost" type="button" data-action="home">На главную</button>' +
-      '<div class="progress">Вопрос ' + (state.current + 1) + " из 5</div>" +
-      '<div id="timer" class="timer' + (left <= 20000 ? " danger" : "") + '" aria-live="polite">' + format(left) + "</div>" +
+      '<div class="progress">Вопрос ' + (attempt.current + 1) + " из " + total + "</div>" +
+      '<div id="timer-' + test.id + '" class="timer' + (left <= 20000 ? " danger" : "") + '" aria-live="polite">' + format(left) + "</div>" +
       "</header>" +
       '<div class="dots" aria-hidden="true">' + dots + "</div>" +
       '<article class="question-card"><h2>' + esc(question.text) + "</h2>" + feedback + "</article>" +
@@ -352,14 +573,17 @@
   }
 
   function renderResults() {
-    const score = scoreOf(state);
-    const used = Math.min(DURATION_MS, Date.now() - state.startedAt);
-    const reason = state.finishedReason === "timeout"
-      ? "Время вышло. Прошло " + format(DURATION_MS) + "."
+    const attempt = currentAttempt();
+    const test = currentTest();
+    const score = scoreOf(attempt);
+    const total = attempt.questions.length;
+    const used = Math.min(test.durationMs, Date.now() - attempt.startedAt);
+    const reason = attempt.finishedReason === "timeout"
+      ? "Время вышло. Прошло " + format(test.durationMs) + "."
       : "Ты ответил на все вопросы за " + format(used) + ".";
 
-    const items = state.questions.map((question, index) => {
-      const pick = state.picks[index];
+    const items = attempt.questions.map((question, index) => {
+      const pick = attempt.picks[index];
       const ok = pick === question.correct;
       const yours = pick == null ? "ты не успел ответить" : question.answers[pick];
       return (
@@ -373,12 +597,12 @@
 
     return (
       '<section class="screen results">' +
-      '<div class="score-ring" style="--p:' + (score / 5) + '"><span>' + score + "/5</span></div>" +
-      "<h2>" + PRAISE[score] + "</h2>" +
+      '<div class="score-ring" style="--p:' + (score / total) + '"><span>' + score + "/" + total + "</span></div>" +
+      "<h2>" + praise(score, total) + "</h2>" +
       '<p class="reason">' + reason + "</p>" +
       '<ol class="review">' + items + "</ol>" +
       '<div class="results-actions">' +
-      '<button class="primary" type="button" data-action="open-test">Пройти ещё раз</button>' +
+      '<button class="primary" type="button" data-action="open-test" data-test="' + test.id + '">Пройти ещё раз</button>' +
       '<button class="ghost" type="button" data-action="home">На главную</button>' +
       "</div>" +
       "</section>"
