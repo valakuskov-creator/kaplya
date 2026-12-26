@@ -83,12 +83,6 @@ body {
   gap: 12px;
 }
 
-.logo {
-  width: 54px;
-  height: 54px;
-  flex: none;
-}
-
 h1 {
   margin: 0;
   font-size: clamp(40px, 6vw, 64px);
@@ -168,12 +162,7 @@ h1 {
   margin-bottom: 22px;
 }
 
-.home-head .logo {
-  display: block;
-  margin: 0 auto 8px;
-}
-
-.home-head .lede { color: white; }
+.home-head .lede { color: white; margin-top: 0; }
 
 .test-grid {
   display: grid;

@@ -430,8 +430,6 @@
     return (
       '<section class="screen home">' +
       '<header class="home-head">' +
-      brandMark() +
-      "<h1>Капля</h1>" +
       '<p class="lede">Выбери тест</p>' +
       "</header>" +
       '<div class="test-grid">' + cards + "</div></section>"
@@ -606,15 +604,6 @@
       '<button class="ghost" type="button" data-action="home">На главную</button>' +
       "</div>" +
       "</section>"
-    );
-  }
-
-  function brandMark() {
-    return (
-      '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">' +
-      '<path fill="#7ad7ff" d="M32 4C32 4 10 30 10 43a22 22 0 0 0 44 0C54 30 32 4 32 4z"/>' +
-      '<path fill="#fff" opacity=".65" d="M24 36c2-8 8-14 12-18 1 6-1 12-4 18-4 2-8 2-8 0z"/>' +
-      "</svg>"
     );
   }
 
