@@ -431,6 +431,7 @@
     return (
       '<section class="screen home">' +
       '<header class="home-head">' +
+      "<h1>Уроки химии для самых маленьких</h1>" +
       '<p class="lede">Выбери тест</p>' +
       "</header>" +
       '<div class="test-grid">' + cards + "</div></section>"
