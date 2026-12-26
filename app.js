@@ -431,7 +431,7 @@
     return (
       '<section class="screen home">' +
       '<header class="home-head">' +
-      '<p class="lede">Выбери тест</p>' +
+      "<h1>Выбери тест</h1>" +
       "</header>" +
       '<div class="test-grid">' + cards + "</div></section>"
     );

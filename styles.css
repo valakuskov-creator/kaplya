@@ -162,7 +162,7 @@ h1 {
   margin-bottom: 22px;
 }
 
-.home-head .lede { color: white; margin-top: 10px; }
+.home-head h1 { color: white; }
 
 .test-grid {
   display: grid;
