@@ -168,7 +168,7 @@
   }
 
   function load() {
-    const empty = { attempts: { water: null, aluminum: null }, aluminumWatched: false };
+    const empty = { attempts: { water: null, aluminum: null }, aluminumWatched: false, aluminumVideo: "samolet" };
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) {
@@ -179,7 +179,8 @@
               water: validAttempt(data.attempts.water, "water"),
               aluminum: validAttempt(data.attempts.aluminum, "aluminum"),
             },
-            aluminumWatched: Boolean(data.aluminumWatched),
+            aluminumWatched: data.aluminumVideo === "samolet" && Boolean(data.aluminumWatched),
+            aluminumVideo: "samolet",
           };
         }
       }
@@ -486,7 +487,7 @@
       '<article class="lesson-card">' +
       "<h2>Сначала посмотри урок</h2>" +
       '<p class="lesson-text">Досмотри видео до конца. После этого появится кнопка «Приступить к тесту».</p>' +
-      '<video id="lesson-video" class="lesson-video" controls playsinline preload="metadata" src="media/alyuminiy.mp4"></video>' +
+      '<video id="lesson-video" class="lesson-video" controls playsinline preload="metadata" src="media/alyuminiy.mp4?v=samolet"></video>' +
       '<p id="lesson-hint" class="lesson-hint">' +
       (ready ? "Видео уже просмотрено. Можно начинать тест." : "Кнопка появится, когда видео закончится.") +
       "</p>" +
