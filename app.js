@@ -51,6 +51,7 @@
       text: "Сначала короткий урок, потом тест про знак, свойства и фольгу.",
       durationMs: 4 * 60 * 1000,
       lesson: true,
+      video: "media/alyuminiy.mp4?v=samolet",
       bank: [
         {
           text: "Какой знак у алюминия?",
@@ -102,6 +103,77 @@
         },
       ],
     },
+    milk: {
+      id: "milk",
+      title: "Молоко",
+      kicker: "Химия · 5–6 класс",
+      text: "Сначала видео, потом тест про состав молока, белки, сахар и кислоту.",
+      durationMs: 5 * 60 * 1000,
+      lesson: true,
+      video: "media/moloko.mp4?v=1",
+      bank: [
+        {
+          text: "Молоко — это…",
+          answers: ["смесь веществ", "чистое вещество", "только вода", "только жир"],
+          correct: 0,
+          why: "Молоко — смесь: в нём есть вода, белки, жиры, лактоза, минералы и витамины.",
+        },
+        {
+          text: "Чего в молоке больше всего?",
+          answers: ["воды", "жира", "лактозы", "белков"],
+          correct: 0,
+          why: "Больше всего в молоке воды.",
+        },
+        {
+          text: "Казеин — это…",
+          answers: ["основной белок молока", "молочный сахар", "фермент", "молочный жир"],
+          correct: 0,
+          why: "Казеин — основной белок молока.",
+        },
+        {
+          text: "Лактоза — это…",
+          answers: ["молочный сахар", "основной белок молока", "фермент", "капелька жира"],
+          correct: 0,
+          why: "Лактоза — природный молочный сахар. Это углевод.",
+        },
+        {
+          text: "Что делает лактаза?",
+          answers: ["расщепляет лактозу", "делает молоко белым", "превращает молоко в воду", "это другое название жира"],
+          correct: 0,
+          why: "Лактаза — фермент, который расщепляет лактозу на глюкозу и галактозу.",
+        },
+        {
+          text: "Почему молоко белое?",
+          answers: ["свет рассеивается на капельках жира и частицах белка", "в молоко добавили белую краску", "молоко всегда замёрзшее", "в молоке совсем нет воды"],
+          correct: 0,
+          why: "Молоко белое, потому что свет рассеивается на капельках жира и частицах белка.",
+        },
+        {
+          text: "Что будет, если в молоко добавить кислоту, например уксус?",
+          answers: ["появятся хлопья", "молоко станет синим", "молоко превратится в воду", "ничего не изменится"],
+          correct: 0,
+          why: "Кислота вызывает свёртывание казеина, и появляются хлопья.",
+        },
+        {
+          text: "Лактоза — это…",
+          answers: ["углевод", "белок", "жир", "металл"],
+          correct: 0,
+          why: "Лактоза — углевод, молочный сахар.",
+        },
+        {
+          text: "Чем белее молоко, тем точно больше в нём жира. Это…",
+          answers: ["неверно", "верно", "верно только для воды", "верно только ночью"],
+          correct: 0,
+          why: "Белизна молока не доказывает точный процент жира.",
+        },
+        {
+          text: "В 100 г молока 3,0 г белков. Сколько белков в 200 г?",
+          answers: ["6,0 г", "3,0 г", "1,5 г", "9,0 г"],
+          correct: 0,
+          why: "В 200 г молока вдвое больше белков: 3,0 × 2 = 6,0 г.",
+        },
+      ],
+    },
   };
 
   const app = document.getElementById("app");
@@ -121,7 +193,7 @@
     if (button.dataset.action === "home") goHome();
     if (button.dataset.action === "pick") choose(Number(button.dataset.index));
     if (button.dataset.action === "start-lesson-test") startLessonTest();
-    if (button.dataset.action === "replay-lesson") openLesson();
+    if (button.dataset.action === "replay-lesson") openLesson(id);
   });
 
   document.addEventListener("keydown", (event) => {
@@ -168,7 +240,11 @@
   }
 
   function load() {
-    const empty = { attempts: { water: null, aluminum: null }, aluminumWatched: false, aluminumVideo: "samolet" };
+    const empty = {
+      attempts: { water: null, aluminum: null, milk: null },
+      watched: { aluminum: false, milk: false },
+      aluminumVideo: "samolet",
+    };
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) {
@@ -178,8 +254,12 @@
             attempts: {
               water: validAttempt(data.attempts.water, "water"),
               aluminum: validAttempt(data.attempts.aluminum, "aluminum"),
+              milk: validAttempt(data.attempts.milk, "milk"),
             },
-            aluminumWatched: data.aluminumVideo === "samolet" && Boolean(data.aluminumWatched),
+            watched: {
+              aluminum: Boolean((data.watched && data.watched.aluminum) || (data.aluminumWatched && (!data.aluminumVideo || data.aluminumVideo === "samolet"))),
+              milk: Boolean(data.watched && data.watched.milk),
+            },
             aluminumVideo: "samolet",
           };
         }
@@ -214,22 +294,23 @@
       render();
       return;
     }
-    if (TESTS[id].lesson && !store.aluminumWatched) {
-      openLesson();
+    if (TESTS[id].lesson && !store.watched[id]) {
+      openLesson(id);
       return;
     }
     startAttempt(id);
   }
 
-  function openLesson() {
-    activeId = "aluminum";
+  function openLesson(id) {
+    if (!TESTS[id] || !TESTS[id].lesson) return;
+    activeId = id;
     view = "lesson";
     render();
   }
 
   function startLessonTest() {
-    if (!store.aluminumWatched) return;
-    startAttempt("aluminum");
+    if (!activeId || !store.watched[activeId]) return;
+    startAttempt(activeId);
   }
 
   function startAttempt(id) {
@@ -440,9 +521,8 @@
   function renderCard(test) {
     const attempt = store.attempts[test.id];
     const total = test.bank.length;
-    const minutes = Math.round(test.durationMs / 60000);
     let status = "Ещё не начат";
-    let action = test.lesson && !store.aluminumWatched ? "Смотреть урок" : "Начать";
+    let action = test.lesson && !store.watched[test.id] ? "Смотреть урок" : "Начать";
     let timer = "";
     let extra = "";
     if (attempt && attempt.status === "playing") {
@@ -455,8 +535,8 @@
       action = "Пройти ещё раз";
       extra = '<button class="ghost" type="button" data-action="results" data-test="' + test.id + '">Смотреть результат</button>';
     }
-    if (test.lesson && store.aluminumWatched && !(attempt && attempt.status === "playing")) {
-      extra += '<button class="ghost" type="button" data-action="replay-lesson">Смотреть урок ещё раз</button>';
+    if (test.lesson && store.watched[test.id] && !(attempt && attempt.status === "playing")) {
+      extra += '<button class="ghost" type="button" data-action="replay-lesson" data-test="' + test.id + '">Смотреть урок ещё раз</button>';
     }
 
     return (
@@ -464,7 +544,7 @@
       '<p class="test-kicker">' + esc(test.kicker) + "</p>" +
       "<h2>" + esc(test.title) + "</h2>" +
       '<p class="test-text">' + esc(test.text) + "</p>" +
-      '<ul class="rules"><li>' + total + " вопросов</li><li>" + minutes + " минуты</li><li>можно пройти снова</li></ul>" +
+      '<ul class="rules"><li>' + total + " вопросов</li><li>" + minutesLabel(test.durationMs) + "</li><li>можно пройти снова</li></ul>" +
       '<p class="test-status">' + status + "</p>" +
       timer +
       '<div class="test-actions">' +
@@ -475,19 +555,27 @@
     );
   }
 
+  function minutesLabel(ms) {
+    const minutes = Math.round(ms / 60000);
+    if (minutes === 1) return "1 минута";
+    if (minutes >= 2 && minutes <= 4) return minutes + " минуты";
+    return minutes + " минут";
+  }
+
   function renderLesson() {
-    const ready = store.aluminumWatched;
+    const test = currentTest();
+    const ready = Boolean(test && store.watched[test.id]);
     return (
       '<section class="screen lesson">' +
       '<header class="top">' +
       '<button class="ghost" type="button" data-action="home">На главную</button>' +
-      '<div class="progress">Урок · Алюминий</div>' +
+      '<div class="progress">Урок · ' + esc(test.title) + "</div>" +
       "<span></span>" +
       "</header>" +
       '<article class="lesson-card">' +
       "<h2>Сначала посмотри урок</h2>" +
       '<p class="lesson-text">Досмотри видео до конца. После этого появится кнопка «Приступить к тесту».</p>' +
-      '<video id="lesson-video" class="lesson-video" controls playsinline preload="metadata" src="media/alyuminiy.mp4?v=samolet"></video>' +
+      '<video id="lesson-video" class="lesson-video" controls playsinline preload="metadata" src="' + esc(test.video) + '"></video>' +
       '<p id="lesson-hint" class="lesson-hint">' +
       (ready ? "Видео уже просмотрено. Можно начинать тест." : "Кнопка появится, когда видео закончится.") +
       "</p>" +
@@ -506,8 +594,8 @@
     if (!video) return;
 
     const unlock = () => {
-      if (!store.aluminumWatched) {
-        store.aluminumWatched = true;
+      if (activeId && !store.watched[activeId]) {
+        store.watched[activeId] = true;
         save();
       }
       if (start) start.hidden = false;

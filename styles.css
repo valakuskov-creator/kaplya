@@ -173,6 +173,10 @@ h1 {
   .test-grid { grid-template-columns: 1fr 1fr; }
 }
 
+@media (min-width: 1100px) {
+  .test-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+
 .lesson-card {
   background: var(--paper);
   color: var(--ink);
