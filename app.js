@@ -51,7 +51,7 @@
       text: "Сначала короткий урок, потом тест про знак, свойства и фольгу.",
       durationMs: 4 * 60 * 1000,
       lesson: true,
-      video: "media/alyuminiy.mp4?v=samolet",
+      video: "media/alyuminiy.mp4?v=2027",
       bank: [
         {
           text: "Какой знак у алюминия?",
@@ -243,7 +243,7 @@
     const empty = {
       attempts: { water: null, aluminum: null, milk: null },
       watched: { aluminum: false, milk: false },
-      aluminumVideo: "samolet",
+      aluminumVideo: "2027",
     };
     try {
       const raw = localStorage.getItem(STORE_KEY);
@@ -257,10 +257,10 @@
               milk: validAttempt(data.attempts.milk, "milk"),
             },
             watched: {
-              aluminum: Boolean((data.watched && data.watched.aluminum) || (data.aluminumWatched && (!data.aluminumVideo || data.aluminumVideo === "samolet"))),
+              aluminum: data.aluminumVideo === "2027" && Boolean(data.watched && data.watched.aluminum),
               milk: Boolean(data.watched && data.watched.milk),
             },
-            aluminumVideo: "samolet",
+            aluminumVideo: "2027",
           };
         }
       }
